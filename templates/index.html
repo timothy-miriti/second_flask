@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Age Predictor</title>
+</head>
+<body>
+    <h1>Predict Age by Name</h1>
+    
+    <form method="POST">
+        <input type="text" name="username" placeholder="Enter a name" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    <hr>
+
+    {% if data %}
+        {% if data.error %}
+            <p style="color: red;">{{ data.error }}</p>
+        {% else %}
+            <h3>Results for {{ name }}:</h3>
+            <p>Predicted Age: <strong>{{ data.age }}</strong></p>
+            <p>Data based on {{ data.count }} instances.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
